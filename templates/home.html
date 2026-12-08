@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Home | Flask Web App{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Welcome, {{ name }}!</h2>
+    <p class="lead">A full-stack Python Flask & SQLite web application featuring secure authentication, Jinja2 templating, and dynamic student record management.</p>
+
+    <div class="badge-row">
+        <span class="badge">ID: {{ student_id }}</span>
+        <span class="badge">Section: {{ section }}</span>
+        <span class="badge">Flask + SQLAlchemy + WTForms</span>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('students') }}" class="btn">Open Student Directory →</a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="btn">Create an Account →</a>
+    {% endif %}
+
+    <div class="feature-grid">
+        <div class="feature-box">
+            <h3>Dynamic Jinja2 UI</h3>
+            <p>Modular template inheritance with responsive glassmorphic styling and real-time flash alerts.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Validated WTForms</h3>
+            <p>CSRF-protected registration and login forms with server-side email and password validation.</p>
+        </div>
+        <div class="feature-box">
+            <h3>SQLite Persistence</h3>
+            <p>Full CRUD student directory backed by Flask-SQLAlchemy and protected by Flask-Login sessions.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

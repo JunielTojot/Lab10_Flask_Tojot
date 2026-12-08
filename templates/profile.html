@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Profile | Flask Web App{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>User Profile</h2>
+    <p class="lead">Update your display name and profile picture.</p>
+
+    <div style="text-align: center; margin-bottom: 22px;">
+        {% if user.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+                 alt="Profile Picture"
+                 style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b;">
+        {% else %}
+            <div class="avatar-circle" style="width: 84px; height: 84px; font-size: 2rem; margin: 0 auto;">
+                {{ user.display_name[0]|upper }}
+            </div>
+        {% endif %}
+        <h3 style="margin-top: 12px; color: #ffffff;">{{ user.display_name }}</h3>
+        <span class="badge">{{ user.role|upper }}</span>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.display_name.label }}
+            {{ form.display_name(class_="input-field", placeholder="Enter display name") }}
+        </div>
+        <div class="form-group">
+            {{ form.profile_image.label }}
+            {{ form.profile_image(class_="input-field") }}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class_="btn") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

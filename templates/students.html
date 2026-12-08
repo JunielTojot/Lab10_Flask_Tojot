@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Students | Flask Web App{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="stats-bar">
+        <div>
+            <h2>Student Directory</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                {% if current_user.role == 'admin' %}
+                    Admin mode: You can add and delete student records.
+                {% else %}
+                    Viewer mode: Read-only access to student records.
+                {% endif %}
+            </p>
+        </div>
+        <span class="count-pill">Total Students: {{ students|length }}</span>
+    </div>
+
+    {% if current_user.role == 'admin' %}
+        <form method="POST" action="{{ url_for('add_student') }}" class="inline-add-form">
+            <input type="text" name="name" placeholder="Student Full Name" required>
+            <input type="email" name="email" placeholder="Student Email Address" required>
+            <button type="submit">+ Add Student</button>
+        </form>
+    {% endif %}
+
+    {% if students %}
+        <ul class="student-list">
+            {% for student in students %}
+                <li class="student-item">
+                    <div class="student-info">
+                        <div class="avatar-circle">{{ student.full_name[0]|upper }}</div>
+                        <div class="student-meta">
+                            <strong>{{ student.full_name }}</strong>
+                            <span>{{ student.email }}</span>
+                        </div>
+                    </div>
+                    {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('delete_student', id=student.id) }}" class="delete-btn">Delete</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty-state">
+            No students in the directory yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

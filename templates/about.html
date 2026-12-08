@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}About | Flask Web App{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>About This Project</h2>
+    <p class="lead">Developed for Computer Programming 1 — Laboratory Activity 10 at TUP Manila.</p>
+
+    <div class="feature-grid">
+        <div class="feature-box">
+            <h3>Developer</h3>
+            <p><strong>Juniel David T. Tojot</strong><br>ID: TUPM-26-7965 • BSECE 1B</p>
+        </div>
+        <div class="feature-box">
+            <h3>Tech Stack</h3>
+            <p>Python 3, Flask, Jinja2, Flask-WTF, Flask-Login, Flask-SQLAlchemy, and SQLite.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Security</h3>
+            <p>Werkzeug salted password hashing, CSRF tokens, and route-level login protection.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

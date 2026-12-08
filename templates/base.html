@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Activity 10 Flask Web App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
+            <h1>Activity 10: Flask Web Application</h1>
+            <p class="header-subtitle">Technological University of the Philippines – Manila | Electronics Engineering</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('students') }}" class="nav-cta">Students Dashboard</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-cta">Get Started</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        {% if current_user.is_authenticated %}
+            <div class="user-banner">
+                <span class="status-dot"></span>
+                <span>{{ current_user.display_name }} ({{ current_user.role|upper }}) • {{ current_user.email }}</span>
+            </div>
+        {% endif %}
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for msg in messages %}
+                        <div class="flash-msg">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        © 2026 Flask Web Application • Built by <strong>Juniel David T. Tojot</strong> (TUPM-26-7965)
+    </footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Register | Flask Web App{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h2>Create a New Account</h2>
+    <p class="lead">Register your credentials and choose your role.</p>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(size=30, class_="input-field", placeholder="student@tup.edu.ph") }}
+            {% if form.email.description %}
+                <small class="field-hint">{{ form.email.description }}</small>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(size=30, class_="input-field", placeholder="Minimum 4 characters") }}
+        </div>
+        <div class="form-group">
+            {{ form.role.label }}
+            {{ form.role(class_="input-field") }}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class_="btn") }}
+        </div>
+    </form>
+</div>
+{% endblock %}
